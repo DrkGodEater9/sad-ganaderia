@@ -1,7 +1,10 @@
 # SAD — Sistema de Apoyo a Decisiones
 
-App web para fincas ganaderas, con cuatro vistas en un mismo sitio (React +
-Vite):
+App web para que una finca ganadera dibuje sus potreros y vea cuál está listo para pastorear.
+
+![Pantalla "Dibujar potreros" con el contorno de una finca listo para usar](docs/images/screenshot.png)
+
+Tiene cuatro vistas en un mismo sitio (React + Vite):
 
 1. **Dibujar potreros** — dibuja los potreros de cualquier finca sobre su
    contorno real y úsalos directamente en la app (o expórtalos como GeoJSON
@@ -19,9 +22,22 @@ solo necesita el perímetro de la finca en latitud/longitud (lo puedes sacar
 de Google Maps haciendo clic derecho sobre cada esquina y copiando las
 coordenadas, o de Google Earth).
 
+## Contenido
+
+- [Requisitos](#requisitos)
+- [Instalación y uso](#instalación-y-uso)
+- [Cómo se usa (Dibujar potreros)](#cómo-se-usa-dibujar-potreros)
+- [El resto del sistema](#el-resto-del-sistema)
+- [Puesta en marcha del sistema completo, paso a paso](#puesta-en-marcha-del-sistema-completo-paso-a-paso)
+- [Cómo funciona la proyección](#cómo-funciona-la-proyección)
+- [Calidad de código](#calidad-de-código)
+- [Publicar / compartir la aplicación](#publicar--compartir-la-aplicación)
+- [Próximos pasos posibles](#próximos-pasos-posibles)
+
 ## Requisitos
 
-- [Node.js](https://nodejs.org/) versión 18 o superior (trae npm incluido)
+- [Node.js](https://nodejs.org/) versión 20.19 o superior (trae npm incluido;
+  ESLint 10 no corre en versiones anteriores)
   — para esta app.
 - [Python](https://www.python.org/) 3.10 o superior — para
   [`earth-engine/`](earth-engine/), [`modelo/`](modelo/) y
@@ -68,43 +84,6 @@ claro pidiendo reintentar en vez de fallar en silencio.
    el backend corriendo, ver más abajo). "Descargar GeoJSON" también sigue
    ahí, por si quieres el archivo para abrirlo en QGIS, Google Earth
    Engine, etc.
-
-## Estructura del proyecto
-
-```
-sad-ganaderia/
-├── index.html
-├── package.json
-├── vite.config.js
-├── eslint.config.js
-├── README.md
-├── DESIGN.md                  # sistema de diseño de las cuatro vistas
-├── .env.example                # VITE_API_BASE_URL (URL del backend)
-├── src/
-│   ├── main.jsx                  # punto de entrada de React
-│   ├── App.jsx                   # navegación entre las cuatro vistas
-│   ├── index.css                 # sistema de diseño "Campo Claro"
-│   ├── components/
-│   │   ├── BoundaryInput.jsx     # "Dibujar potreros" paso 1: contorno de la finca
-│   │   ├── MapCanvas.jsx         # "Dibujar potreros": lienzo interactivo (SVG)
-│   │   ├── Toolbar.jsx           # "Dibujar potreros": deshacer/cancelar/cerrar
-│   │   ├── PotreroTable.jsx      # "Dibujar potreros": tabla de potreros ya dibujados
-│   │   ├── MisPotreros.jsx       # vista "Mis potreros"
-│   │   ├── RegistrarMedicion.jsx # vista "Registrar medición"
-│   │   ├── EstadisticasModelo.jsx # vista "Estadísticas"
-│   │   ├── Iconos.jsx            # iconos SVG del semáforo, compartidos
-│   │   └── ErrorBoundary.jsx     # red de seguridad ante errores inesperados
-│   └── utils/
-│       ├── geo.js                 # proyección lat/lon <-> metros locales, área
-│       ├── parseBoundary.js       # parseo del texto pegado por el usuario
-│       ├── parseBoundaryFile.js   # parseo de un contorno subido como KML/GeoJSON
-│       ├── exportGeoJSON.js       # construcción y descarga del archivo GeoJSON (botón "Descargar GeoJSON")
-│       ├── api.js                 # cliente HTTP hacia el backend (incluye guardar el GeoJSON en la app)
-│       └── formato.js             # formateo de fechas compartido
-├── earth-engine/               # ver "El resto del sistema"
-├── modelo/                     # ver "El resto del sistema"
-└── backend/                    # ver "El resto del sistema"
-```
 
 ## El resto del sistema
 
